@@ -104,4 +104,8 @@ export interface OrgSagebionetworksRepoModelAuditAccessRecord {
    * The authentication method
    */
   authenticationMethod?: string;
+  /**
+   * When the request was made with a read-only impersonation token, the ID of the user who is acting as the user in \'userId\'. Absent otherwise.
+   */
+  impersonatingUserId?: number;
 }

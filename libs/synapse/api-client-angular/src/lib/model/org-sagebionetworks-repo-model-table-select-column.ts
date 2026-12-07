@@ -24,6 +24,10 @@ export interface OrgSagebionetworksRepoModelTableSelectColumn {
    * The optional ID of the select column, if this is a direct column selected
    */
   id?: string;
+  /**
+   * True when every value of this column is a count protected by an aggregate-only read or an aggregate data preview: a non-zero count below the suppression threshold is masked as -1 or its row is excluded, and every other count is post-processed as described by the QueryResultBundle\'s aggregateResultSummary. Absent otherwise.
+   */
+  isPostProcessed?: boolean;
 }
 export namespace OrgSagebionetworksRepoModelTableSelectColumn {
   export type ColumnTypeEnum =

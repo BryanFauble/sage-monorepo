@@ -41,6 +41,8 @@ import { OrgSagebionetworksRepoModelAuthLoginRequest } from '../model/org-sagebi
 // @ts-ignore
 import { OrgSagebionetworksRepoModelAuthLoginResponse } from '../model/org-sagebionetworks-repo-model-auth-login-response';
 // @ts-ignore
+import { OrgSagebionetworksRepoModelAuthRedactProfileRequest } from '../model/org-sagebionetworks-repo-model-auth-redact-profile-request';
+// @ts-ignore
 import { OrgSagebionetworksRepoModelAuthTermsOfServiceInfo } from '../model/org-sagebionetworks-repo-model-auth-terms-of-service-info';
 // @ts-ignore
 import { OrgSagebionetworksRepoModelAuthTermsOfServiceRequirements } from '../model/org-sagebionetworks-repo-model-auth-terms-of-service-requirements';
@@ -2290,6 +2292,220 @@ export class AuthenticationServicesService {
       transferCache: localVarTransferCache,
       reportProgress: reportProgress,
     });
+  }
+
+  /**
+   * @param orgSagebionetworksRepoModelAuthRedactProfileRequest
+   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+   * @param reportProgress flag to report request and response progress.
+   */
+  public postAuthV1UserRedactOwnProfile(
+    orgSagebionetworksRepoModelAuthRedactProfileRequest: OrgSagebionetworksRepoModelAuthRedactProfileRequest,
+    observe?: 'body',
+    reportProgress?: boolean,
+    options?: { httpHeaderAccept?: undefined; context?: HttpContext; transferCache?: boolean },
+  ): Observable<any>;
+  public postAuthV1UserRedactOwnProfile(
+    orgSagebionetworksRepoModelAuthRedactProfileRequest: OrgSagebionetworksRepoModelAuthRedactProfileRequest,
+    observe?: 'response',
+    reportProgress?: boolean,
+    options?: { httpHeaderAccept?: undefined; context?: HttpContext; transferCache?: boolean },
+  ): Observable<HttpResponse<any>>;
+  public postAuthV1UserRedactOwnProfile(
+    orgSagebionetworksRepoModelAuthRedactProfileRequest: OrgSagebionetworksRepoModelAuthRedactProfileRequest,
+    observe?: 'events',
+    reportProgress?: boolean,
+    options?: { httpHeaderAccept?: undefined; context?: HttpContext; transferCache?: boolean },
+  ): Observable<HttpEvent<any>>;
+  public postAuthV1UserRedactOwnProfile(
+    orgSagebionetworksRepoModelAuthRedactProfileRequest: OrgSagebionetworksRepoModelAuthRedactProfileRequest,
+    observe: any = 'body',
+    reportProgress: boolean = false,
+    options?: { httpHeaderAccept?: undefined; context?: HttpContext; transferCache?: boolean },
+  ): Observable<any> {
+    if (
+      orgSagebionetworksRepoModelAuthRedactProfileRequest === null ||
+      orgSagebionetworksRepoModelAuthRedactProfileRequest === undefined
+    ) {
+      throw new Error(
+        'Required parameter orgSagebionetworksRepoModelAuthRedactProfileRequest was null or undefined when calling postAuthV1UserRedactOwnProfile.',
+      );
+    }
+
+    let localVarHeaders = this.defaultHeaders;
+
+    let localVarCredential: string | undefined;
+    // authentication (bearerAuth) required
+    localVarCredential = this.configuration.lookupCredential('bearerAuth');
+    if (localVarCredential) {
+      localVarHeaders = localVarHeaders.set('Authorization', 'Bearer ' + localVarCredential);
+    }
+
+    let localVarHttpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
+    if (localVarHttpHeaderAcceptSelected === undefined) {
+      // to determine the Accept header
+      const httpHeaderAccepts: string[] = [];
+      localVarHttpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+    }
+    if (localVarHttpHeaderAcceptSelected !== undefined) {
+      localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+    }
+
+    let localVarHttpContext: HttpContext | undefined = options && options.context;
+    if (localVarHttpContext === undefined) {
+      localVarHttpContext = new HttpContext();
+    }
+
+    let localVarTransferCache: boolean | undefined = options && options.transferCache;
+    if (localVarTransferCache === undefined) {
+      localVarTransferCache = true;
+    }
+
+    // to determine the Content-Type header
+    const consumes: string[] = ['application/json'];
+    const httpContentTypeSelected: string | undefined =
+      this.configuration.selectHeaderContentType(consumes);
+    if (httpContentTypeSelected !== undefined) {
+      localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+    }
+
+    let responseType_: 'text' | 'json' | 'blob' = 'json';
+    if (localVarHttpHeaderAcceptSelected) {
+      if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+        responseType_ = 'text';
+      } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+        responseType_ = 'json';
+      } else {
+        responseType_ = 'blob';
+      }
+    }
+
+    let localVarPath = `/auth/v1/user/redactOwnProfile`;
+    return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`, {
+      context: localVarHttpContext,
+      body: orgSagebionetworksRepoModelAuthRedactProfileRequest,
+      responseType: <any>responseType_,
+      withCredentials: this.configuration.withCredentials,
+      headers: localVarHeaders,
+      observe: observe,
+      transferCache: localVarTransferCache,
+      reportProgress: reportProgress,
+    });
+  }
+
+  /**
+   * @param targetUserId The user to act as
+   * @param synapseAuthorization
+   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+   * @param reportProgress flag to report request and response progress.
+   */
+  public postAuthV1UserTargetUserIdReadOnlyAccessToken(
+    targetUserId: number,
+    synapseAuthorization?: string,
+    observe?: 'body',
+    reportProgress?: boolean,
+    options?: {
+      httpHeaderAccept?: 'application/json';
+      context?: HttpContext;
+      transferCache?: boolean;
+    },
+  ): Observable<OrgSagebionetworksRepoModelAuthAccessTokenGenerationResponse>;
+  public postAuthV1UserTargetUserIdReadOnlyAccessToken(
+    targetUserId: number,
+    synapseAuthorization?: string,
+    observe?: 'response',
+    reportProgress?: boolean,
+    options?: {
+      httpHeaderAccept?: 'application/json';
+      context?: HttpContext;
+      transferCache?: boolean;
+    },
+  ): Observable<HttpResponse<OrgSagebionetworksRepoModelAuthAccessTokenGenerationResponse>>;
+  public postAuthV1UserTargetUserIdReadOnlyAccessToken(
+    targetUserId: number,
+    synapseAuthorization?: string,
+    observe?: 'events',
+    reportProgress?: boolean,
+    options?: {
+      httpHeaderAccept?: 'application/json';
+      context?: HttpContext;
+      transferCache?: boolean;
+    },
+  ): Observable<HttpEvent<OrgSagebionetworksRepoModelAuthAccessTokenGenerationResponse>>;
+  public postAuthV1UserTargetUserIdReadOnlyAccessToken(
+    targetUserId: number,
+    synapseAuthorization?: string,
+    observe: any = 'body',
+    reportProgress: boolean = false,
+    options?: {
+      httpHeaderAccept?: 'application/json';
+      context?: HttpContext;
+      transferCache?: boolean;
+    },
+  ): Observable<any> {
+    if (targetUserId === null || targetUserId === undefined) {
+      throw new Error(
+        'Required parameter targetUserId was null or undefined when calling postAuthV1UserTargetUserIdReadOnlyAccessToken.',
+      );
+    }
+
+    let localVarHeaders = this.defaultHeaders;
+    if (synapseAuthorization !== undefined && synapseAuthorization !== null) {
+      localVarHeaders = localVarHeaders.set('Synapse-Authorization', String(synapseAuthorization));
+    }
+
+    let localVarCredential: string | undefined;
+    // authentication (bearerAuth) required
+    localVarCredential = this.configuration.lookupCredential('bearerAuth');
+    if (localVarCredential) {
+      localVarHeaders = localVarHeaders.set('Authorization', 'Bearer ' + localVarCredential);
+    }
+
+    let localVarHttpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
+    if (localVarHttpHeaderAcceptSelected === undefined) {
+      // to determine the Accept header
+      const httpHeaderAccepts: string[] = ['application/json'];
+      localVarHttpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+    }
+    if (localVarHttpHeaderAcceptSelected !== undefined) {
+      localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+    }
+
+    let localVarHttpContext: HttpContext | undefined = options && options.context;
+    if (localVarHttpContext === undefined) {
+      localVarHttpContext = new HttpContext();
+    }
+
+    let localVarTransferCache: boolean | undefined = options && options.transferCache;
+    if (localVarTransferCache === undefined) {
+      localVarTransferCache = true;
+    }
+
+    let responseType_: 'text' | 'json' | 'blob' = 'json';
+    if (localVarHttpHeaderAcceptSelected) {
+      if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+        responseType_ = 'text';
+      } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+        responseType_ = 'json';
+      } else {
+        responseType_ = 'blob';
+      }
+    }
+
+    let localVarPath = `/auth/v1/user/${this.configuration.encodeParam({ name: 'targetUserId', value: targetUserId, in: 'path', style: 'simple', explode: false, dataType: 'number', dataFormat: undefined })}/readOnlyAccessToken`;
+    return this.httpClient.request<OrgSagebionetworksRepoModelAuthAccessTokenGenerationResponse>(
+      'post',
+      `${this.configuration.basePath}${localVarPath}`,
+      {
+        context: localVarHttpContext,
+        responseType: <any>responseType_,
+        withCredentials: this.configuration.withCredentials,
+        headers: localVarHeaders,
+        observe: observe,
+        transferCache: localVarTransferCache,
+        reportProgress: reportProgress,
+      },
+    );
   }
 
   /**

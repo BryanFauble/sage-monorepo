@@ -14,8 +14,31 @@ import { OrgSagebionetworksRepoModelFacetPostProcessingConfig } from './org-sage
  */
 export interface OrgSagebionetworksRepoModelAggregateDataConfiguration {
   /**
-   * The minimum number of matching rows required before an aggregate result is returned. An aggregate query that matches a non-zero row count below this threshold is suppressed. Must be a positive value.
+   * The ID of the source table this configuration applies to, for example \'syn123\', without a version. When the configuration is bound, it must be the ID of the object it is bound to. When the configuration is supplied as a query preview, it must be the queried object or one of its dependencies, and the preview stands in for that table\'s binding.
+   */
+  sourceTableId: string;
+  /**
+   * The minimum number of matching rows required before an aggregate result is returned. An aggregate query that matches a non-zero row count below this threshold is suppressed. Must be a positive value. This is also the k value enforced by cell-level k-anonymity: a participant-count cell whose value is non-zero but below this threshold is suppressed.
    */
   suppressionThreshold: number;
+  /**
+   * The names of the columns of the source that are quasi-identifiers (QIDs), including any direct participant identifier. Optional: when omitted, the source is restricted to aggregate-only reads (no row-level data is ever returned, and the total count is gated against the suppression threshold). When provided, the source additionally allows row-returning aggregate queries with cell-level k-anonymity applied. Each name must match an actual column name of the source; at query time, if any configured QID name does not match a column of the source, an exception is thrown. A QID column may only appear in a query as the argument of a COUNT (or COUNT DISTINCT) or in a WHERE clause. Any other use (bare projection, a non-count aggregate, GROUP BY, ORDER BY, SELECT DISTINCT, or an arithmetic/string expression) is permitted only for the aggregate-only response (the gated total count and obscured facet statistics); a query that both uses a QID in one of those ways and requests row results is rejected with an error identifying the offending use.
+   */
+  quasiIdentifierColumnNames?: Array<string>;
+  /**
+   * Selects how a query that returns rows from an aggregate-only source treats a participant-count cell whose value is non-zero but below the suppression threshold (k). A count of exactly zero is never suppressed under either strategy. The ACT chooses the strategy per source based on what a given case requires.
+   */
+  countSuppressionStrategy?: OrgSagebionetworksRepoModelAggregateDataConfiguration.CountSuppressionStrategyEnum;
+  /**
+   * The IDs of the VirtualTables the ACT approves for aggregate-only reads of this source, for example \'syn123\'. Each ID must identify a VirtualTable and must not include a version. A caller with aggregate-only access may query only a VirtualTable on this list, referenced without a version; any other object, including a MaterializedView or the source itself, is refused. Optional: when omitted or empty, no aggregate-only read of this source is allowed. Approving an ID does not lock the content of the VirtualTable, so before approving one the ACT must confirm that only trusted staff hold UPDATE or CHANGE_PERMISSIONS on the VirtualTable and on every object its defining SQL reads.
+   */
+  approvedVirtualTableIds?: Array<string>;
   facetPostProcessingConfig?: OrgSagebionetworksRepoModelFacetPostProcessingConfig;
+}
+export namespace OrgSagebionetworksRepoModelAggregateDataConfiguration {
+  export type CountSuppressionStrategyEnum = 'EXCLUDE_ROW' | 'MASK_BELOW_THRESHOLD';
+  export const CountSuppressionStrategyEnum = {
+    ExcludeRow: 'EXCLUDE_ROW' as CountSuppressionStrategyEnum,
+    MaskBelowThreshold: 'MASK_BELOW_THRESHOLD' as CountSuppressionStrategyEnum,
+  };
 }
