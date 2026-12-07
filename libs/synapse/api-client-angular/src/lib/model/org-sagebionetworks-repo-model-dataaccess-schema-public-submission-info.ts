@@ -15,7 +15,7 @@ import { OrgSagebionetworksRepoModelDataaccessSchemaFormTemplateReference } from
 export interface OrgSagebionetworksRepoModelDataaccessSchemaPublicSubmissionInfo {
   templateRef?: OrgSagebionetworksRepoModelDataaccessSchemaFormTemplateReference;
   /**
-   * A sparse map of the submission\'s public answers. Keys are top-level property names (schema paths) that were marked isPublic; values are the submitter\'s answers for those properties. Non-public properties are omitted entirely.
+   * A sparse copy of the submission\'s answers holding only those marked isPublic, in the same shape as the submission\'s schemaData. Non-public properties are omitted entirely. For a submission made without a form template, holds the research project fields (institution, projectLead and intendedDataUseStatement) when they are public, and is otherwise empty. They are public when the ManagedACTAccessRequirement\'s isIDUPublic is true.
    */
   publicValues: any | null;
   /**

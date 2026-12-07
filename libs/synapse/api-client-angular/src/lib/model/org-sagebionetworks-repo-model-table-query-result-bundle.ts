@@ -8,6 +8,7 @@
  * Do not edit the class manually.
  */
 import { OrgSagebionetworksRepoModelDownloadActionRequiredCount } from './org-sagebionetworks-repo-model-download-action-required-count';
+import { OrgSagebionetworksRepoModelTableAggregateResultSummary } from './org-sagebionetworks-repo-model-table-aggregate-result-summary';
 import { OrgSagebionetworksRepoModelTableQueryResult } from './org-sagebionetworks-repo-model-table-query-result';
 import { OrgSagebionetworksRepoModelTableColumnModel } from './org-sagebionetworks-repo-model-table-column-model';
 import { OrgSagebionetworksRepoModelTableSumFileSizes } from './org-sagebionetworks-repo-model-table-sum-file-sizes';
@@ -53,10 +54,7 @@ export interface OrgSagebionetworksRepoModelTableQueryResultBundle {
    * The first 50 actions required to download the files that are part of the query. Use mask = 0x200 to include them in the bundle.
    */
   actionsRequired?: Array<OrgSagebionetworksRepoModelDownloadActionRequiredCount>;
-  /**
-   * True when a facet post-processing algorithm (e.g. rounding or noise) was applied to the returned facets, indicating the facet counts are approximate. Absent or false when the facet counts are exact.
-   */
-  facetPostProcessingApplied?: boolean;
+  aggregateResultSummary?: OrgSagebionetworksRepoModelTableAggregateResultSummary;
 }
 export namespace OrgSagebionetworksRepoModelTableQueryResultBundle {
   export type ConcreteTypeEnum = 'org.sagebionetworks.repo.model.table.QueryResultBundle';

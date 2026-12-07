@@ -159,9 +159,11 @@ export namespace OrgSagebionetworksRepoModelMigrationAsyncMigrationTypeCountsReq
     | 'TEXT_ANALYZER'
     | 'COLUMN_ANALYZER_OVERRIDE'
     | 'SYNONYM_SET'
+    | 'SEARCH_PIPELINE'
     | 'SEARCH_CONFIGURATION'
     | 'SEARCH_CONFIG_OBJECT_BINDING'
     | 'EDUC_QUOTA'
+    | 'EDUC_ENVELOPE_NOTIFICATION'
     | 'DATA_ACCESS_REQUEST_USER'
     | 'FORM_TEMPLATE'
     | 'FORM_TEMPLATE_REVISION'
@@ -303,9 +305,11 @@ export namespace OrgSagebionetworksRepoModelMigrationAsyncMigrationTypeCountsReq
     TextAnalyzer: 'TEXT_ANALYZER' as TypesEnum,
     ColumnAnalyzerOverride: 'COLUMN_ANALYZER_OVERRIDE' as TypesEnum,
     SynonymSet: 'SYNONYM_SET' as TypesEnum,
+    SearchPipeline: 'SEARCH_PIPELINE' as TypesEnum,
     SearchConfiguration: 'SEARCH_CONFIGURATION' as TypesEnum,
     SearchConfigObjectBinding: 'SEARCH_CONFIG_OBJECT_BINDING' as TypesEnum,
     EducQuota: 'EDUC_QUOTA' as TypesEnum,
+    EducEnvelopeNotification: 'EDUC_ENVELOPE_NOTIFICATION' as TypesEnum,
     DataAccessRequestUser: 'DATA_ACCESS_REQUEST_USER' as TypesEnum,
     FormTemplate: 'FORM_TEMPLATE' as TypesEnum,
     FormTemplateRevision: 'FORM_TEMPLATE_REVISION' as TypesEnum,

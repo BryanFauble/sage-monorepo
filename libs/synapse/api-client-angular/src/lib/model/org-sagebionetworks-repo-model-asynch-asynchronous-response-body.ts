@@ -27,6 +27,7 @@ import { OrgSagebionetworksRepoModelGridGridRecordSetExportResponse } from './or
 import { OrgSagebionetworksRepoModelTableTableUpdateTransactionResponse } from './org-sagebionetworks-repo-model-table-table-update-transaction-response';
 import { OrgSagebionetworksRepoModelTableRow } from './org-sagebionetworks-repo-model-table-row';
 import { OrgSagebionetworksRepoModelTableRowSet } from './org-sagebionetworks-repo-model-table-row-set';
+import { OrgSagebionetworksRepoModelTableAggregateResultSummary } from './org-sagebionetworks-repo-model-table-aggregate-result-summary';
 import { OrgSagebionetworksRepoModelSchemaJsonSchemaVersionInfo } from './org-sagebionetworks-repo-model-schema-json-schema-version-info';
 import { OrgSagebionetworksRepoModelGridSynchronizeGridResponse } from './org-sagebionetworks-repo-model-grid-synchronize-grid-response';
 import { OrgSagebionetworksRepoModelSchemaJsonSchema } from './org-sagebionetworks-repo-model-schema-json-schema';

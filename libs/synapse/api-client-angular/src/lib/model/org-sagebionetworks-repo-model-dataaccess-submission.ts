@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { OrgSagebionetworksRepoModelDataaccessSchemaFormTemplateReference } from './org-sagebionetworks-repo-model-dataaccess-schema-form-template-reference';
 import { OrgSagebionetworksRepoModelDataaccessAccessorChange } from './org-sagebionetworks-repo-model-dataaccess-accessor-change';
 import { OrgSagebionetworksRepoModelDataaccessResearchProject } from './org-sagebionetworks-repo-model-dataaccess-research-project';
 
@@ -39,7 +40,7 @@ export interface OrgSagebionetworksRepoModelDataaccessSubmission {
    */
   irbFileHandleId?: string;
   /**
-   * The set of file handle ID of attached files to this request.
+   * The IDs of the file handles attached to this submission, snapshotted from the request it was created from. For a ManagedACTAccessRequirement these are the other attachments it asks for. For a JsonSchemaAccessRequirement these are the file handles that schemaData references.
    */
   attachments?: Array<string>;
   /**
@@ -99,6 +100,7 @@ export interface OrgSagebionetworksRepoModelDataaccessSubmission {
    * Additional data provided by the submitter, validated against the JSON Schema referenced by the AR version recorded on this submission. Property keys correspond to top-level property names defined in that schema.
    */
   schemaData?: any | null;
+  formTemplateRef?: OrgSagebionetworksRepoModelDataaccessSchemaFormTemplateReference;
 }
 export namespace OrgSagebionetworksRepoModelDataaccessSubmission {
   export type StateEnum = 'SUBMITTED' | 'APPROVED' | 'REJECTED' | 'CANCELLED';

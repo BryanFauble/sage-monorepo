@@ -9,11 +9,11 @@
  */
 
 /**
- * A request body to list publicly-disclosable information from approved submissions for a JsonSchemaAccessRequirement. Only fields whose FormTemplateField is marked isPublic (as of the FormTemplate version each submission was made against) are returned.
+ * A request body to list publicly-disclosable information from approved submissions for a JsonSchemaAccessRequirement or a ManagedACTAccessRequirement. Only fields whose FormTemplateField is marked isPublic (as of the FormTemplate version each submission was made against) are returned.
  */
 export interface OrgSagebionetworksRepoModelDataaccessSchemaPublicSubmissionInfoPageRequest {
   /**
-   * The ID of the JsonSchemaAccessRequirement whose approved submissions should be listed.
+   * The ID of the JsonSchemaAccessRequirement or ManagedACTAccessRequirement whose approved submissions should be listed.
    */
   accessRequirementId: string;
   /**

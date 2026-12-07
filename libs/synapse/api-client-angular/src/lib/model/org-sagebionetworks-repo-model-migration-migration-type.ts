@@ -145,9 +145,11 @@ export type OrgSagebionetworksRepoModelMigrationMigrationType =
   | 'TEXT_ANALYZER'
   | 'COLUMN_ANALYZER_OVERRIDE'
   | 'SYNONYM_SET'
+  | 'SEARCH_PIPELINE'
   | 'SEARCH_CONFIGURATION'
   | 'SEARCH_CONFIG_OBJECT_BINDING'
   | 'EDUC_QUOTA'
+  | 'EDUC_ENVELOPE_NOTIFICATION'
   | 'DATA_ACCESS_REQUEST_USER'
   | 'FORM_TEMPLATE'
   | 'FORM_TEMPLATE_REVISION'
@@ -320,10 +322,13 @@ export const OrgSagebionetworksRepoModelMigrationMigrationType = {
   ColumnAnalyzerOverride:
     'COLUMN_ANALYZER_OVERRIDE' as OrgSagebionetworksRepoModelMigrationMigrationType,
   SynonymSet: 'SYNONYM_SET' as OrgSagebionetworksRepoModelMigrationMigrationType,
+  SearchPipeline: 'SEARCH_PIPELINE' as OrgSagebionetworksRepoModelMigrationMigrationType,
   SearchConfiguration: 'SEARCH_CONFIGURATION' as OrgSagebionetworksRepoModelMigrationMigrationType,
   SearchConfigObjectBinding:
     'SEARCH_CONFIG_OBJECT_BINDING' as OrgSagebionetworksRepoModelMigrationMigrationType,
   EducQuota: 'EDUC_QUOTA' as OrgSagebionetworksRepoModelMigrationMigrationType,
+  EducEnvelopeNotification:
+    'EDUC_ENVELOPE_NOTIFICATION' as OrgSagebionetworksRepoModelMigrationMigrationType,
   DataAccessRequestUser:
     'DATA_ACCESS_REQUEST_USER' as OrgSagebionetworksRepoModelMigrationMigrationType,
   FormTemplate: 'FORM_TEMPLATE' as OrgSagebionetworksRepoModelMigrationMigrationType,
